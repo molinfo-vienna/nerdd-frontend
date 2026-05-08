@@ -40,6 +40,8 @@ export default defineConfig(({ mode }) => ({
         }) as PluginOption,
         react(),
         VitePWA({
+            // Improves loading time by loading the service worker in parallel to page rendering.
+            injectRegister: "script-defer",
             // Keep a downloaded update waiting until we choose to update the UI
             // (this is decided in PWAUpdater.tsx).
             registerType: "autoUpdate",
