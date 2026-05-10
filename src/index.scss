@@ -38,6 +38,8 @@ h3 {
 }
 
 $enable-negative-margins: true;
+// smooth scrolling might leave the user in the middle of a page when switching tabs
+$enable-smooth-scroll: false;
 $card-border-radius: 0.8em;
 
 // $body-bg: #f0f7ee;
