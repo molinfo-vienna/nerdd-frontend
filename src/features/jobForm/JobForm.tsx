@@ -51,8 +51,16 @@ export default function JobForm({ module, onSubmit }: JobFormProps) {
                     errors.input = "Required"
                 }
             } else if (values.inputType === "file") {
-                if (!values.inputFile || values.inputFile.length === 0) {
+                if (
+                    values.inputFile === undefined ||
+                    values.inputFile.length === 0
+                ) {
                     errors.inputFile = "Required"
+                } else if (
+                    values.inputFile.some((file) => file.status === "error")
+                ) {
+                    errors.inputFile =
+                        "Please remove failed files and upload them again."
                 }
             } else if (values.inputType === "draw") {
                 if (!values.inputDrawn || !values.inputDrawn) {
@@ -93,15 +101,6 @@ export default function JobForm({ module, onSubmit }: JobFormProps) {
         [module, setFormPending],
     )
 
-    // This function is called when the user clicks the submit button.
-    const handleDelayedSubmit = useCallback(
-        (form: FormApi<JobFormValues>) => {
-            formRef.current = form
-            setSubmitRequested(true)
-        },
-        [setSubmitRequested],
-    )
-
     // Whenever a submit was requested and all uploads have finished (formPending is false), we
     // trigger the form submission programmatically.
     useEffect(() => {
@@ -128,14 +127,16 @@ export default function JobForm({ module, onSubmit }: JobFormProps) {
                         errors: true,
                         submitError: true,
                     }}
-                    render={({
-                        handleSubmit,
-                        submitting,
-                        errors,
-                        submitError,
-                        form,
-                    }) => (
-                        <form onSubmit={handleSubmit} noValidate>
+                    render={({ submitting, errors, submitError, form }) => (
+                        <form
+                            onSubmit={(event) => {
+                                // Queue the submission until any file uploads have finished.
+                                event.preventDefault()
+                                formRef.current = form
+                                setSubmitRequested(true)
+                            }}
+                            noValidate
+                        >
                             <Row>
                                 <div className="form-check form-check-inline">
                                     <Field
@@ -219,10 +220,8 @@ export default function JobForm({ module, onSubmit }: JobFormProps) {
                                 <div className="d-flex align-items-center">
                                     {!submitRequested && !submitting && (
                                         <button
+                                            type="submit"
                                             className="btn btn-lg btn-primary text-nowrap d-inline-flex align-items-center"
-                                            onClick={() =>
-                                                handleDelayedSubmit(form)
-                                            }
                                         >
                                             <FaPaperPlane
                                                 size={15}
