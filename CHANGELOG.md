@@ -1,3 +1,10 @@
+## [1.3.72](https://github.com/molinfo-vienna/nerdd-frontend/compare/v1.3.71...v1.3.72) (2026-12-17)
+
+
+### Bug Fixes
+
+* Improve job submission logic ([8b9ab6b](https://github.com/molinfo-vienna/nerdd-frontend/commit/8b9ab6bdb95e14865c78dd3c580ed6c2f7c3f107))
+
 ## [1.3.71](https://github.com/molinfo-vienna/nerdd-frontend/compare/v1.3.70...v1.3.71) (2026-11-02)
 
 
