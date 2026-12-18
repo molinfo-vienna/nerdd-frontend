@@ -1,3 +1,10 @@
+## [1.3.73](https://github.com/molinfo-vienna/nerdd-frontend/compare/v1.3.72...v1.3.73) (2026-12-18)
+
+
+### Bug Fixes
+
+* Load service worker with script-defer ([cc33f08](https://github.com/molinfo-vienna/nerdd-frontend/commit/cc33f08f313e9c86420094f0cb34c909512d8c54))
+
 ## [1.3.72](https://github.com/molinfo-vienna/nerdd-frontend/compare/v1.3.71...v1.3.72) (2026-12-17)
 
 
