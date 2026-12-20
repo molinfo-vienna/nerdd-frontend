@@ -1,3 +1,10 @@
+## [1.3.74](https://github.com/molinfo-vienna/nerdd-frontend/compare/v1.3.73...v1.3.74) (2026-12-20)
+
+
+### Bug Fixes
+
+* Load PublicationCard only when opening the dialog ([af2030f](https://github.com/molinfo-vienna/nerdd-frontend/commit/af2030f1902018867e3efcd0c1d1472a66b696bd))
+
 ## [1.3.73](https://github.com/molinfo-vienna/nerdd-frontend/compare/v1.3.72...v1.3.73) (2026-12-18)
 
 
