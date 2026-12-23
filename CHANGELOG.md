@@ -1,3 +1,10 @@
+## [1.3.75](https://github.com/molinfo-vienna/nerdd-frontend/compare/v1.3.74...v1.3.75) (2026-12-23)
+
+
+### Bug Fixes
+
+* Disable smooth scroll ([bafdb42](https://github.com/molinfo-vienna/nerdd-frontend/commit/bafdb42901a6f36b56240f4ccbb5855fa8af517c))
+
 ## [1.3.74](https://github.com/molinfo-vienna/nerdd-frontend/compare/v1.3.73...v1.3.74) (2026-12-20)
 
 
